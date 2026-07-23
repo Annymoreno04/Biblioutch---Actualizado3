@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema de Préstamos UTCH</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/reportes.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../images/utch.png" alt="Logo UTCH" class="logo">
+                <div class="university-name">
+                    <span class="uni-main">Universidad Tecnológica del Chocó</span>
+                    <span class="uni-sub">Diego Luis Córdoba</span>
+                </div>
+            </div>
+            <div class="header-titles">
+                <h1>Sistema de préstamos</h1>
+                <h2>Bibliográficos</h2>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="usuarios.html" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>Usuarios</span>
+                </a>
+                <a href="materiales.html" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span>Materiales</span>
+                </a>
+                <a href="prestamos.html" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Préstamos</span>
+                </a>
+                <a href="devoluciones.html" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Devoluciones</span>
+                </a>
+                <a href="reportes.html" class="nav-item active">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Reportes</span>
+                </a>
+            </nav>
+
+        <div class="user-section">
+          <div class="user-info">
+            <p class="user-name" id="userName">Administrador</p>
+            <p class="user-role" id="userRole">Administrador</p>
+          </div>
+          <button id="logoutBtn" class="btn-logout">
+            <svg
+              class="logout-icon"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
+            </svg>
+            <span>Salir</span>
+          </button>
+        </div> 
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 class="page-title">Reportes y estadísticas</h2>
+
+            <div class="reports-grid">
+                <!-- Inventario -->
+                <div class="report-card">
+                    <h3 class="report-title">Inventario</h3>
+                    <div class="report-content">
+                        <div class="stat-row">
+                            <span>Total materiales:</span>
+                            <strong id="totalMateriales">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Disponibles:</span>
+                            <strong class="text-green" id="materialesDisponibles">0</strong>
+                        </div>
+                        
+                        <div class="stat-row">
+                            <span>Libros:</span>
+                            <strong id="totalLibros">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Tesis:</span>
+                            <strong id="totalTesis">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Revistas:</span>
+                            <strong id="totalRevistas">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usuarios -->
+                <div class="report-card">
+                    <h3 class="report-title">Usuarios</h3>
+                    <div class="report-content">
+                        <div class="stat-row">
+                            <span>Total usuarios:</span>
+                            <strong id="totalUsuarios">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Estudiantes:</span>
+                            <strong id="totalEstudiantes">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Docentes:</span>
+                            <strong id="totalDocentes">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Administrativos:</span>
+                            <strong id="totalAdministrativos">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Préstamos -->
+                <div class="report-card">
+                    <h3 class="report-title">Préstamos</h3>
+                    <div class="report-content">
+                        <div class="stat-row">
+                            <span>Total préstamos:</span>
+                            <strong id="totalPrestamos">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Préstamos activos:</span>
+                            <strong class="text-blue" id="prestamosActivos">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Préstamos devueltos:</span>
+                            <strong class="text-green" id="prestamosDevueltos">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Préstamos atrasados:</span>
+                            <strong class="text-red" id="prestamosAtrasados">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Préstamos externos:</span>
+                            <strong id="prestamosExternos">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Préstamos internos:</span>
+                            <strong id="prestamosInternos">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Devoluciones -->
+                <div class="report-card"  style="display:none;">
+                    <h3 class="report-title">Devoluciones</h3>
+                    <div class="report-content">
+                        <div class="stat-row">
+                            <span>Total devoluciones:</span>
+                            <strong id="totalDevoluciones">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>A tiempo:</span>
+                            <strong class="text-green" id="devolucionesATiempo">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Con atraso:</span>
+                            <strong class="text-red" id="devolucionesAtrasadas">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materiales más Prestados -->
+            <div class="card" >
+                <h3 class="card-title">Estadisticas</h3>
+                <div class="table-container" style="display:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Autor</th>
+                                <th>Tipo</th>
+                                <th>Veces Prestado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialesMasPrestadosTable">
+                            <tr>
+                                <td colspan="4" class="empty-message">No hay datos disponibles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Gráficos (dentro de la misma tarjeta) -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4 class="chart-title">Top materiales más prestados</h4>
+                        <canvas id="chartTopMateriales" class="chart-canvas" aria-label="Top materiales más prestados" role="img"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h4 class="chart-title">Devoluciones (a tiempo vs atraso)</h4>
+                        <canvas id="chartDevoluciones" class="chart-canvas" aria-label="Devoluciones por condición" role="img"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN y script principal -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="../js/auditoria.js"></script>
+    <script src="../js/reportes.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación - Sistema de Préstamos UTCH</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <style>
+        .sub-message {
+            font-size: 14px;
+            color: #6b7280;
+            text-align: center;
+            margin: 8px 0 16px;
+            line-height: 1.5;
+        }
+        .email-display {
+            text-align: center;
+            font-size: 15px;
+            color: #15803d;
+            font-weight: 600;
+            margin: 4px 0 20px;
+            padding: 10px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            border: 1px solid #bbf7d0;
+            word-break: break-all;
+        }
+        .code-options {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .code-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            border: 2px solid #15803d;
+            background: white;
+            color: #15803d;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .code-btn:hover {
+            background: #15803d;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(21, 128, 61, 0.3);
+        }
+        .code-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .resend-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .resend-link a {
+            color: #15803d;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .resend-link a:hover {
+            text-decoration: underline;
+        }
+        .resend-link a:disabled {
+            color: #9ca3af;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" style="background-image: url('../images/fondo_utch.jpg');">
+        <div class="login-overlay"></div>
+
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h1>Verificación de identidad</h1>
+                <p class="subtitle">Sistema de Préstamos Bibliográficos</p>
+            </div>
+
+            <div class="login-form">
+                <p class="sub-message">Hemos enviado un código de verificación al siguiente correo:</p>
+                <div class="email-display" id="emailDisplay">correo@utch.edu.co</div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div class="code-options" id="codeOptions">
+                    <button class="code-btn" disabled>Cargando...</button>
+                </div>
+
+                <div class="resend-link">
+                    <a id="reenviarBtn">Reenviar código</a>
+                </div>
+
+                <p class="footer-text" style="margin-top: 20px;">© 2025 UTCH - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/codigo.js"></script>
+</body>
+</html>
